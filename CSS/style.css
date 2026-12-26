@@ -1,0 +1,488 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080d1b;
+    --text: #f4f5ff;
+    --muted: #9ca8c5;
+    --glass: rgba(255, 255, 255, 0.055);
+    --border: rgba(255, 255, 255, 0.12);
+    --accent: #9875ff;
+    --accent-blue: #4d8dff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+
+    background:
+        linear-gradient(
+            rgba(8, 13, 27, 0.35),
+            rgba(8, 13, 27, 0.55)
+        ),
+        url('../assets/images/campus-bg.png');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+.app-container {
+    max-width: 1150px;
+    width: 90%;
+    margin: auto;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.logo strong {
+    color: var(--accent);
+}
+
+.logo-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-blue));
+    color: white;
+    font-weight: 800;
+}
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--glass);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.hero {
+    padding: 85px 0 65px;
+}
+
+.hero-tag, .section-label {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.12;
+    margin: 22px 0;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+.semester-count {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.semester-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.semester-card {
+    position: relative;
+    min-height: 175px;
+    text-align: left;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: var(--text);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.semester-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    background: rgba(151, 117, 255, 0.12);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.semester-number {
+    display: block;
+    color: var(--accent);
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.semester-name {
+    display: block;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.semester-description {
+    display: block;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.semester-arrow {
+    position: absolute;
+    right: 24px;
+    bottom: 25px;
+    color: var(--accent);
+    font-size: 22px;
+}
+
+.footer {
+    padding: 60px 0 30px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 750px) {
+    .semester-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 55px 0;
+    }
+}
+
+@media (max-width: 450px) {
+    .semester-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+}
+
+
+/* =================================
+   CALCULATOR PAGE
+================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+.calculator-header {
+    padding: 45px 0 30px;
+}
+
+.calculator-header h2 {
+    font-size: clamp(30px, 5vw, 42px);
+    margin: 15px 0 10px;
+}
+
+.calculator-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 17px;
+    margin-bottom: 30px;
+    color: var(--text);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.back-button:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.average-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.average-label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.average-panel strong {
+    font-size: 36px;
+    color: var(--accent);
+}
+
+.average-progress {
+    width: 45%;
+}
+
+.average-progress span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    background: rgba(150, 150, 150, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-blue));
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.modules-list {
+    display: grid;
+    gap: 16px;
+}
+
+.module-card {
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: border-color 0.25s;
+}
+
+.module-card:hover {
+    border-color: rgba(167, 139, 250, 0.5);
+}
+
+.module-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.module-code {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.module-heading h3 {
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.module-info {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.module-grade {
+    flex-shrink: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.assessment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.assessment-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.assessment-field > span {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.assessment-field small {
+    color: var(--muted);
+}
+
+.assessment-field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.16);
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.assessment-field input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(152, 117, 255, 0.12);
+}
+
+.assessment-warning,
+.evaluation-warning {
+    color: #fbbf24;
+    font-size: 12px;
+    margin: -10px 0 18px;
+    line-height: 1.6;
+}
+
+.calculator-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 25px 0;
+    margin-top: 15px;
+}
+
+.calculator-footer .back-button {
+    margin-bottom: 0;
+}
+
+.calculator-footer span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =================================
+   LIGHT MODE
+================================= */
+
+body.light-mode {
+    --bg: #eef1fa;
+    --text: #20263a;
+    --muted: #667085;
+    --glass: rgba(255, 255, 255, 0.62);
+    --border: rgba(40, 50, 80, 0.14);
+    --accent: #7453d6;
+    --accent-blue: #3978db;
+
+    background:
+        linear-gradient(rgba(245, 247, 255, 0.48),
+                        rgba(245, 247, 255, 0.65)),
+        url('../assets/images/campus-bg.png') center / cover fixed no-repeat;
+}
+
+body.light-mode .assessment-field input {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+/* =================================
+   RESPONSIVE CALCULATOR
+================================= */
+
+@media (max-width: 600px) {
+    .average-panel {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px;
+    }
+
+    .average-progress {
+        width: 100%;
+    }
+
+    .module-card {
+        padding: 18px;
+    }
+
+    .module-heading h3 {
+        font-size: 15px;
+    }
+
+    .assessment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calculator-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
